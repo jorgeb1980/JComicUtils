@@ -81,7 +81,7 @@ public class CompressionService {
 
             var targetFile = new File(
                 directory.getParentFile(),
-                new NameConverter().normalizeFileName(directory.getName() + ".cbz")
+                new ComicFileNamesService().normalizeFileName(directory.getName() + ".cbz")
             );
 
             var specificExclusions = garbageCollector ? collectGarbage(directory, extensionsExcluded) : new LinkedList<File>();
@@ -151,7 +151,7 @@ public class CompressionService {
             }
         }
 
-        if (images.keySet().size() == 0 || images.keySet().size() > 1) return directory;
+        if (images.size() != 1) return directory;
         else return images.keySet().stream().findFirst().get();
     }
 

@@ -1,6 +1,7 @@
-package comics.logic;
+package comics.commands;
 
-import comics.commands.Pdf2CbzCommand;
+import comics.logic.CompressionService;
+import comics.logic.PdfService;
 import org.junit.jupiter.api.condition.EnabledOnOs;
 import test.Sandbox;
 import test.sandbox.SandboxTest;

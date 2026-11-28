@@ -9,7 +9,7 @@ import java.util.List;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.fail;
 
-public class TestFilenameValidator {
+public class TestRepeatedFilenameValidator {
 
     @SandboxTest
     public void testDirectoriesNoRepetition(Sandbox sb) {

@@ -1,6 +1,7 @@
-package comics.logic;
+package comics.commands;
 
-import comics.commands.UnpackCommand;
+import comics.logic.CompressionException;
+import comics.logic.CompressionService;
 import org.junit.jupiter.api.condition.EnabledOnOs;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.EnumSource;

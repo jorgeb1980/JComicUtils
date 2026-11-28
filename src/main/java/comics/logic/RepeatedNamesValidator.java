@@ -24,7 +24,7 @@ public class RepeatedNamesValidator implements FileValidator {
 
     @Override
     public void validate() throws Exception {
-        var converter = new NameConverter();
+        var converter = new ComicFileNamesService();
         var normalizedNames = files.stream().map(
             f -> converter.normalizeFileName(f.getName())
         ).toList();
