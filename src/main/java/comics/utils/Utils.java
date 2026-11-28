@@ -16,6 +16,16 @@ import static java.util.logging.Level.SEVERE;
 
 public class Utils {
 
+    public static void reportDryRun() {
+        System.out.println(
+            """
+            ====================================================================================
+            DRY RUN
+            ====================================================================================
+            """
+        );
+    }
+
     // To be called by every command
     public static void commonChecks(Boolean disableProgressBar) throws Exception {
         progressBarDisabled = disableProgressBar;

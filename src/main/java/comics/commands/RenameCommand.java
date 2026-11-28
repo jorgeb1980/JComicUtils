@@ -11,13 +11,14 @@ import java.util.Optional;
 
 import static comics.logic.ComicFileNamesService.Run.DRY_RUN;
 import static comics.logic.ComicFileNamesService.Run.LIVE_RUN;
+import static comics.utils.Utils.reportDryRun;
 
 @Setter
 @Command(
-        command="rename",
-        description="Renames files in cwd by applying a regular expression and a replacement string",
-        // jline hack
-        jvmArgs = "--enable-native-access=ALL-UNNAMED"
+    command="rename",
+    description="Renames files in cwd by applying a regular expression and a replacement string",
+    // jline hack
+    jvmArgs = "--enable-native-access=ALL-UNNAMED"
 )
 public class RenameCommand {
 
@@ -53,15 +54,7 @@ public class RenameCommand {
     @Run
     public int run(Path cwd) throws Exception {
         var service = new ComicFileNamesService();
-        if (dryRun) {
-            System.out.println(
-                """
-                ====================================================================================
-                DRY RUN
-                ====================================================================================
-                """
-            );
-        }
+        if (dryRun) reportDryRun();
         if (RenameType.FILES == renameType) service.renameFiles(
                 cwd.toFile(),
                 pattern,
