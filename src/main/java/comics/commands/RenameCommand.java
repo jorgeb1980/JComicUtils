@@ -15,7 +15,8 @@ import static comics.utils.Utils.reportDryRun;
 
 @Setter
 @Command(
-    command="rename",
+    // trying to dodge coincidence with existing OS, etc. commands
+    command="dub",
     description="Renames files in cwd by applying a regular expression and a replacement string",
     // jline hack
     jvmArgs = "--enable-native-access=ALL-UNNAMED"

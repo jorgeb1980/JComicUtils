@@ -7,6 +7,8 @@ Scripts intended for management of a comics collection
 + *pdf2cbz.[bat|sh]* - will convert every PDF in `cwd` into a .cbz comic.
 + *unpack.[bat|sh]* - will extract the content of all the comics in `cwd` into a directory with the same name.  Optional *-extension* parameter.
 + *pack.[bat|sh]* - will make a .cbz file out of any child folder under `cwd`.
++ *dub.[bat|sh]* - will rename files in `cwd` upon specific patterns
++ *normalize.[bat|sh]* - will rename files in `cwd` upon pre-determined rules (author - title [(1 of x)].extension)
 
 Every script will remove brackets in the file names and, if present, text files inside the comics.
 
