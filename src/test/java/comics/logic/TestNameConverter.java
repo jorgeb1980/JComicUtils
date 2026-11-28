@@ -9,8 +9,8 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 public class TestNameConverter {
 
     private void testImplementation(Map<String, String> data) {
-        var converter = new NameConverter();
-        data.forEach((key, value) -> assertEquals(value, converter.normalizeFileName(key)));
+        var service = new ComicFileNamesService();
+        data.forEach((key, value) -> assertEquals(value, service.normalizeFileName(key)));
     }
 
     @Test

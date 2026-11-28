@@ -1,7 +1,8 @@
-package comics.logic;
+package comics.commands;
 
-import comics.commands.PackCommand;
-import comics.commands.UnpackCommand;
+import comics.logic.ComicFileNamesService;
+import comics.logic.CompressionException;
+import comics.logic.CompressionService;
 import org.junit.jupiter.api.condition.EnabledOnOs;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.EnumSource;
@@ -63,12 +64,12 @@ public class TestPack {
                 var ret = packCommand.run(sandbox.toPath());
                 assertEquals(0, ret);
             }
-            var comicFile = new File(sandbox, new NameConverter().normalizeFileName(fileName + ".cbz"));
+            var comicFile = new File(sandbox, new ComicFileNamesService().normalizeFileName(fileName + ".cbz"));
             assertTrue(comicFile.exists());
             assertFalse(childDirectory.exists());
             // Extract and check
             new CompressionService().decompressComic(comicFile);
-            var newChildDirectory = new File(sandbox, new NameConverter().normalizeFileName(fileName));
+            var newChildDirectory = new File(sandbox, new ComicFileNamesService().normalizeFileName(fileName));
             assertFalse(comicFile.exists());
             assertTrue(newChildDirectory.exists());
             assertEquals(originalData.keySet().size(), emptyIfNull(newChildDirectory.listFiles()).length);
@@ -113,9 +114,9 @@ public class TestPack {
                 var ret = packCommand.run(sandbox.toPath());
                 assertEquals(0, ret);
             }
-            var comicFile = new File(sandbox, new NameConverter().normalizeFileName(fileName+ ".cbz"));
+            var comicFile = new File(sandbox, new ComicFileNamesService().normalizeFileName(fileName+ ".cbz"));
             assertTrue(comicFile.exists());
-            var newChildDirectory = new File(sandbox, new NameConverter().normalizeFileName(fileName));
+            var newChildDirectory = new File(sandbox, new ComicFileNamesService().normalizeFileName(fileName));
             assertFalse(newChildDirectory.exists());
             // Extract and check
             new CompressionService().decompressComic(comicFile);
@@ -157,7 +158,7 @@ public class TestPack {
                 var ret = packCommand.run(sandbox.toPath());
                 assertEquals(0, ret);
             }
-            var comicFile = new File(sandbox, new NameConverter().normalizeFileName(fileName + ".cbz"));
+            var comicFile = new File(sandbox, new ComicFileNamesService().normalizeFileName(fileName + ".cbz"));
             assertTrue(comicFile.exists()); // But should be empty! we have used no images and excluded txt by default
             assertFalse(childDirectory.exists());
             // Extract and check

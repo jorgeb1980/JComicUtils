@@ -1,6 +1,6 @@
-package comics.logic;
+package comics.commands;
 
-import comics.commands.RepackCommand;
+import comics.logic.CompressionService;
 import test.CaptureOutput;
 import test.Sandbox;
 import test.sandbox.SandboxTest;
