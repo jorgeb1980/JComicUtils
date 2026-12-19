@@ -25,12 +25,13 @@ public class NormalizeCommand {
         description = "If set, it will just simulate the run and report what would have been the results.",
         longName = "dry-run"
     )
-    private boolean dryRun = false;
+    private Boolean dryRun = false;
 
     @Run
-    public void run(Path cwd) throws Exception {
+    public int run(Path cwd) throws Exception {
         var service = new ComicFileNamesService();
         if (dryRun) reportDryRun();
         service.normalizeFiles(cwd.toFile(), dryRun ? DRY_RUN : LIVE_RUN);
+        return 0;
     }
 }
